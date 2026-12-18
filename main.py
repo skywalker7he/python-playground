@@ -14,3 +14,18 @@ intervals = model.conf_int(alpha=0.05)
 intervals.columns = ["95% CI lower", "95% CI upper"]
 print("\nOLS regression coefficients")
 print(pd.concat([model.params.rename("Estimate"), intervals], axis=1))
+
+# Session information
+from pathlib import Path
+from session_info2 import session_info
+
+info = session_info(dependencies=True)
+
+# Display session information
+print(info.format("text"))
+
+# Export session information
+Path("session-info.txt").write_text(
+    info.format("text"),
+    encoding="utf-8"
+)
