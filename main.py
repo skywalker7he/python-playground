@@ -17,6 +17,7 @@ print(pd.concat([model.params.rename("Estimate"), intervals], axis=1))
 
 # Session information
 from pathlib import Path
+
 from session_info2 import session_info
 
 info = session_info(dependencies=True)
